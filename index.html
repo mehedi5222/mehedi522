@@ -1,0 +1,3077 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Garments Shop - প্রিমিয়াম মানের পোশাক। শার্ট, টি-শার্ট, প্যান্ট, পোলো এবং কম্বো প্যাক। দ্রুত ডেলিভারি, সহজ রিটার্ন।">
+
+<meta name="keywords" content="garments shop, bangladesh clothing, shirt, t-shirt, pant, polo, combo pack">
+
+<meta property="og:title" content="Garments Shop - প্রিমিয়াম পোশাক">
+
+<meta property="og:description" content="সেরা মানের পোশাক সর্বোত্তম মূল্যে">
+
+<meta property="og:type" content="website">
+
+<title>Garments Shop - প্রিমিয়াম পোশাক কালেকশন</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+
+tailwind.config = {
+
+  theme: {
+
+    extend: {
+
+      colors: {
+
+        primary: '#610C0C',
+
+        'primary-dark': '#4a0909',
+
+        'primary-light': '#8b1111',
+
+        gold: '#D4AF37',
+
+      },
+
+      fontFamily: {
+
+        hind: ['Hind Siliguri', 'sans-serif'],
+
+      }
+
+    }
+
+  }
+
+}
+
+</script>
+
+<style>
+
+  * { font-family: 'Hind Siliguri', sans-serif; }
+
+  :root { --primary: #610C0C; --primary-dark: #4a0909; --gold: #D4AF37; }
+
+
+
+  /* Loading */
+
+  #loader { position:fixed;inset:0;background:#610C0C;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .5s; }
+
+  #loader .spinner { width:60px;height:60px;border:4px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite; }
+
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+
+
+  /* Scrollbar */
+
+  ::-webkit-scrollbar { width:6px; }
+
+  ::-webkit-scrollbar-track { background:#f1f1f1; }
+
+  ::-webkit-scrollbar-thumb { background:#610C0C;border-radius:3px; }
+
+
+
+  /* Hero gradient */
+
+  .hero-overlay { background:linear-gradient(135deg,rgba(97,12,12,.92) 0%,rgba(74,9,9,.75) 50%,rgba(0,0,0,.4) 100%); }
+
+
+
+  /* Product card hover */
+
+  .product-card { transition:transform .3s,box-shadow .3s; }
+
+  .product-card:hover { transform:translateY(-8px);box-shadow:0 20px 40px rgba(97,12,12,.2); }
+
+  .product-img-wrap { overflow:hidden; }
+
+  .product-img-wrap img { transition:transform .5s; }
+
+  .product-card:hover .product-img-wrap img { transform:scale(1.08); }
+
+
+
+  /* Modal */
+
+  #orderModal { display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);overflow-y:auto; }
+
+  #orderModal.active { display:flex;align-items:flex-start;justify-content:center;padding:20px 0; }
+
+  .modal-box { animation:slideUp .4s ease; }
+
+  @keyframes slideUp { from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1} }
+
+
+
+  /* Exit popup */
+
+  #exitPopup { display:none;position:fixed;inset:0;z-index:8000;background:rgba(0,0,0,.7);align-items:center;justify-content:center; }
+
+  #exitPopup.show { display:flex; }
+
+
+
+  /* Sticky CTA */
+
+  #stickyCTA { transform:translateY(100%);transition:transform .4s; }
+
+  #stickyCTA.show { transform:translateY(0); }
+
+
+
+  /* Gallery slider */
+
+  .slider-track { display:flex;transition:transform .5s ease; }
+
+  .slide { min-width:100%; }
+
+
+
+  /* Image zoom */
+
+  .zoom-img { cursor:zoom-in;transition:transform .3s; }
+
+  .zoom-img:hover { transform:scale(1.05); }
+
+
+
+  /* Badge pulse */
+
+  .badge-pulse { animation:pulse 2s infinite; }
+
+  @keyframes pulse { 0%,100%{transform:scale(1)}50%{transform:scale(1.05)} }
+
+
+
+  /* Trust badges */
+
+  .trust-badge { border:2px solid #610C0C;transition:all .3s; }
+
+  .trust-badge:hover { background:#610C0C;color:#fff; }
+
+
+
+  /* Review stars */
+
+  .star-filled { color:#F59E0B; }
+
+
+
+  /* Offer ticker */
+
+  .ticker-wrap { overflow:hidden; }
+
+  .ticker { display:inline-block;white-space:nowrap;animation:ticker 20s linear infinite; }
+
+  @keyframes ticker { 0%{transform:translateX(100vw)}100%{transform:translateX(-100%)} }
+
+
+
+  /* Form fields */
+
+  .form-field { transition:border-color .2s,box-shadow .2s; }
+
+  .form-field:focus { border-color:#610C0C;box-shadow:0 0 0 3px rgba(97,12,12,.15); }
+
+
+
+  /* Payment info box */
+
+  .payment-info-box { display:none; }
+
+  .payment-info-box.active { display:block; }
+
+
+
+  /* Category card */
+
+  .cat-card { transition:all .3s; }
+
+  .cat-card:hover { transform:translateY(-5px); }
+
+
+
+  /* WhatsApp float */
+
+  .whatsapp-float { animation:bounce 2s infinite; }
+
+  @keyframes bounce { 0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)} }
+
+
+
+  /* AOS custom */
+
+  [data-aos] { opacity:0;transition-property:opacity,transform; }
+
+  [data-aos].aos-animate { opacity:1; }
+
+</style>
+
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+
+
+<!-- ===== LOADER ===== -->
+
+<div id="loader">
+
+  <div class="spinner mb-4"></div>
+
+  <p class="text-white text-lg font-semibold tracking-widest">GARMENTS SHOP</p>
+
+</div>
+
+
+
+<!-- ===== OFFER TICKER ===== -->
+
+<div class="bg-primary text-white py-2 overflow-hidden ticker-wrap">
+
+  <span class="ticker text-sm font-medium">
+
+    🎉 বিশেষ অফার: ৳500 এর উপরে অর্ডারে FREE ডেলিভারি! &nbsp;&nbsp;&nbsp;
+
+    ⚡ সীমিত সময়ের ছাড় – আজই অর্ডার করুন! &nbsp;&nbsp;&nbsp;
+
+    🔥 নতুন কালেকশন আসছে – এখনই দেখুন! &nbsp;&nbsp;&nbsp;
+
+    💎 100% অরিজিনাল প্রোডাক্ট গ্যারান্টি! &nbsp;&nbsp;&nbsp;
+
+    🚚 সারাদেশে ডেলিভারি মাত্র ৭২ ঘণ্টায়!
+
+  </span>
+
+</div>
+
+
+
+<!-- ===== STICKY HEADER ===== -->
+
+<header id="mainHeader" class="sticky top-0 z-50 bg-white shadow-md transition-all duration-300">
+
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+
+    <!-- Logo -->
+
+    <a href="#" class="flex items-center gap-2">
+
+      <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+
+        <i class="fas fa-tshirt text-white text-lg"></i>
+
+      </div>
+
+      <div>
+
+        <h1 class="text-xl font-bold text-primary leading-none">Garments</h1>
+
+        <span class="text-xs text-gray-500 leading-none">Shop</span>
+
+      </div>
+
+    </a>
+
+
+
+    <!-- Desktop Nav -->
+
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-700">
+
+      <a href="#home" class="hover:text-primary transition-colors">হোম</a>
+
+      <a href="#products" class="hover:text-primary transition-colors">প্রোডাক্ট</a>
+
+      <a href="#categories" class="hover:text-primary transition-colors">ক্যাটাগরি</a>
+
+      <a href="#reviews" class="hover:text-primary transition-colors">রিভিউ</a>
+
+      <a href="#faq" class="hover:text-primary transition-colors">FAQ</a>
+
+    </nav>
+
+
+
+    <!-- Right Buttons -->
+
+    <div class="flex items-center gap-2">
+
+      <a href="https://wa.me/966505897743" target="_blank"
+
+        class="hidden sm:flex items-center gap-1 bg-green-500 hover:bg-green-600 text-white px-3 py-2 rounded-full text-sm font-medium transition-all">
+
+        <i class="fab fa-whatsapp"></i>
+
+        <span>WhatsApp</span>
+
+      </a>
+
+      <button onclick="openOrderModal('প্রিমিয়াম শার্ট কালেকশন')" 
+
+        class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-full text-sm font-semibold transition-all">
+
+        অর্ডার করুন
+
+      </button>
+
+      <!-- Mobile menu btn -->
+
+      <button id="mobileMenuBtn" class="md:hidden text-gray-700 text-xl p-1">
+
+        <i class="fas fa-bars"></i>
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Mobile Menu -->
+
+  <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-3">
+
+    <nav class="flex flex-col gap-3 text-sm font-medium text-gray-700">
+
+      <a href="#home" onclick="closeMobileMenu()" class="hover:text-primary">হোম</a>
+
+      <a href="#products" onclick="closeMobileMenu()" class="hover:text-primary">প্রোডাক্ট</a>
+
+      <a href="#categories" onclick="closeMobileMenu()" class="hover:text-primary">ক্যাটাগরি</a>
+
+      <a href="#reviews" onclick="closeMobileMenu()" class="hover:text-primary">রিভিউ</a>
+
+      <a href="#faq" onclick="closeMobileMenu()" class="hover:text-primary">FAQ</a>
+
+      <a href="https://wa.me/966505897743" target="_blank" class="flex items-center gap-2 text-green-600 font-semibold">
+
+        <i class="fab fa-whatsapp"></i> WhatsApp-এ যোগাযোগ
+
+      </a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+
+
+<!-- ===== HERO BANNER ===== -->
+
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+
+  <div class="absolute inset-0">
+
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg2sOkiEperVH2uEntRVYso9fdw5Qexn6m7JT1-Jwul8S9IA_e6u1gLLBNjfliyAtnNkW_LFY3kNBDZnjtWnQi5curAr7zf85FuC_ZYfGRABiic5LxPubpC97Na83_Tqcf004M0FV8DorTJM2IrwJMQO3FXKqDLezHPTXkFyKKxeeqgp0AlpSjcxYRqAyLh/s4320/1000068981.jpg"
+
+      alt="Garments Shop Hero" class="w-full h-full object-cover">
+
+    <div class="hero-overlay absolute inset-0"></div>
+
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 py-20 text-white">
+
+    <div class="max-w-2xl">
+
+      <!-- Offer Badge -->
+
+      <div class="inline-flex items-center gap-2 bg-gold text-black px-4 py-2 rounded-full text-sm font-bold mb-6 badge-pulse">
+
+        <i class="fas fa-fire"></i>
+
+        <span>🔥 সীমিত সময়ের অফার – ৩০% পর্যন্ত ছাড়!</span>
+
+      </div>
+
+
+
+      <h2 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">
+
+        প্রিমিয়াম মানের<br>
+
+        <span class="text-gold">পোশাক কালেকশন</span>
+
+      </h2>
+
+      <p class="text-lg md:text-xl text-gray-200 mb-8 leading-relaxed">
+
+        সেরা মানের কাপড়, আধুনিক ডিজাইন এবং সাশ্রয়ী মূল্যে সারাদেশে ডেলিভারি। 
+
+        আজই অর্ডার করুন এবং পান বিশেষ ছাড়!
+
+      </p>
+
+
+
+      <!-- Countdown Timer -->
+
+      <div class="mb-8">
+
+        <p class="text-sm text-gray-300 mb-3 font-medium">⏰ অফার শেষ হতে বাকি:</p>
+
+        <div class="flex gap-3">
+
+          <div class="bg-white bg-opacity-20 backdrop-blur rounded-xl p-3 text-center min-w-[70px]">
+
+            <span id="days" class="text-3xl font-bold block">00</span>
+
+            <span class="text-xs text-gray-300">দিন</span>
+
+          </div>
+
+          <div class="bg-white bg-opacity-20 backdrop-blur rounded-xl p-3 text-center min-w-[70px]">
+
+            <span id="hours" class="text-3xl font-bold block">00</span>
+
+            <span class="text-xs text-gray-300">ঘণ্টা</span>
+
+          </div>
+
+          <div class="bg-white bg-opacity-20 backdrop-blur rounded-xl p-3 text-center min-w-[70px]">
+
+            <span id="minutes" class="text-3xl font-bold block">00</span>
+
+            <span class="text-xs text-gray-300">মিনিট</span>
+
+          </div>
+
+          <div class="bg-white bg-opacity-20 backdrop-blur rounded-xl p-3 text-center min-w-[70px]">
+
+            <span id="seconds" class="text-3xl font-bold block">00</span>
+
+            <span class="text-xs text-gray-300">সেকেন্ড</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- CTA Buttons -->
+
+      <div class="flex flex-wrap gap-4">
+
+        <button onclick="openOrderModal('প্রিমিয়াম শার্ট কালেকশন')"
+
+          class="flex items-center gap-2 bg-gold hover:bg-yellow-500 text-black px-8 py-4 rounded-full text-lg font-bold transition-all shadow-lg hover:shadow-xl hover:scale-105">
+
+          <i class="fas fa-shopping-cart"></i>
+
+          এখনই অর্ডার করুন
+
+        </button>
+
+        <a href="#products"
+
+          class="flex items-center gap-2 border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-4 rounded-full text-lg font-semibold transition-all">
+
+          <i class="fas fa-eye"></i>
+
+          প্রোডাক্ট দেখুন
+
+        </a>
+
+      </div>
+
+
+
+      <!-- Trust indicators -->
+
+      <div class="flex flex-wrap gap-4 mt-8 text-sm text-gray-300">
+
+        <span class="flex items-center gap-1"><i class="fas fa-check-circle text-green-400"></i> ১০০% অরিজিনাল</span>
+
+        <span class="flex items-center gap-1"><i class="fas fa-check-circle text-green-400"></i> ফ্রি ডেলিভারি</span>
+
+        <span class="flex items-center gap-1"><i class="fas fa-check-circle text-green-400"></i> ৭ দিন রিটার্ন</span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Scroll indicator -->
+
+  <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+
+    <i class="fas fa-chevron-down text-2xl opacity-70"></i>
+
+  </div>
+
+</section>
+
+
+
+<!-- ===== TRUST BADGES ===== -->
+
+<section class="bg-white py-8 border-b border-gray-100">
+
+  <div class="max-w-7xl mx-auto px-4">
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+      <div class="trust-badge flex items-center gap-3 p-4 rounded-xl cursor-pointer text-primary">
+
+        <div class="w-12 h-12 bg-red-50 rounded-full flex items-center justify-center flex-shrink-0">
+
+          <i class="fas fa-medal text-primary text-xl"></i>
+
+        </div>
+
+        <div>
+
+          <p class="font-bold text-sm">প্রিমিয়াম মান</p>
+
+          <p class="text-xs text-gray-500">সেরা কাপড়ের গ্যারান্টি</p>
+
+        </div>
+
+      </div>
+
+      <div class="trust-badge flex items-center gap-3 p-4 rounded-xl cursor-pointer text-primary">
+
+        <div class="w-12 h-12 bg-red-50 rounded-full flex items-center justify-center flex-shrink-0">
+
+          <i class="fas fa-truck-fast text-primary text-xl"></i>
+
+        </div>
+
+        <div>
+
+          <p class="font-bold text-sm">দ্রুত ডেলিভারি</p>
+
+          <p class="text-xs text-gray-500">৪৮-৭২ ঘণ্টায়</p>
+
+        </div>
+
+      </div>
+
+      <div class="trust-badge flex items-center gap-3 p-4 rounded-xl cursor-pointer text-primary">
+
+        <div class="w-12 h-12 bg-red-50 rounded-full flex items-center justify-center flex-shrink-0">
+
+          <i class="fas fa-rotate-left text-primary text-xl"></i>
+
+        </div>
+
+        <div>
+
+          <p class="font-bold text-sm">সহজ রিটার্ন</p>
+
+          <p class="text-xs text-gray-500">৭ দিনের মধ্যে</p>
+
+        </div>
+
+      </div>
+
+      <div class="trust-badge flex items-center gap-3 p-4 rounded-xl cursor-pointer text-primary">
+
+        <div class="w-12 h-12 bg-red-50 rounded-full flex items-center justify-center flex-shrink-0">
+
+          <i class="fas fa-headset text-primary text-xl"></i>
+
+        </div>
+
+        <div>
+
+          <p class="font-bold text-sm">২৪/৭ সাপোর্ট</p>
+
+          <p class="text-xs text-gray-500">সবসময় পাশে আছি</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ===== FEATURED PRODUCTS ===== -->
+
+<section id="products" class="py-16 bg-gray-50">
+
+  <div class="max-w-7xl mx-auto px-4">
+
+    <div class="text-center mb-12" data-aos="fade-up">
+
+      <span class="text-primary font-semibold text-sm uppercase tracking-widest">আমাদের কালেকশন</span>
+
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">ফিচার্ড প্রোডাক্ট</h2>
+
+      <p class="text-gray-500 mt-3 max-w-xl mx-auto">আমাদের সবচেয়ে জনপ্রিয় এবং প্রিমিয়াম মানের পোশাক কালেকশন</p>
+
+      <div class="w-16 h-1 bg-primary mx-auto mt-4 rounded-full"></div>
+
+    </div>
+
+
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+
+
+      <!-- Product 1 -->
+
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="0">
+
+        <div class="relative product-img-wrap aspect-[4/5]">
+
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhXRocYZlbbMQu9pumo2Q8yZseWfDo_1FQhKzvoPoq6vWFq1d4PqdylZvQmcKmKfl66XjV72yZU1E2rwJyqh2S4gpHGbgL_P5AuvbCKinwbSBwKf9eRBpwlan4Fb7GjKHXYYNtFS-8n3ER6rs7n35KxhVCdxHPzlGHErbZ_cLxe5vqBmmUHv9FVFQAewX_d/s1000/1000069023.jpg"
+
+            alt="প্রিমিয়াম শার্ট" class="w-full h-full object-cover zoom-img"
+
+            onclick="openImageZoom(this.src)">
+
+          <div class="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">-৩০%</div>
+
+          <button class="absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-md hover:text-primary transition-colors">
+
+            <i class="far fa-heart text-gray-400"></i>
+
+          </button>
+
+        </div>
+
+        <div class="p-4">
+
+          <h3 class="font-bold text-gray-900 text-base mb-1">প্রিমিয়াম পাঞ্জাবি</h3>
+
+          <div class="flex items-center gap-1 mb-2">
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <span class="text-xs text-gray-500 ml-1">(৪৮৫)</span>
+
+          </div>
+
+          <div class="flex items-center gap-2 mb-3">
+
+            <span class="text-primary text-xl font-bold">৳৯৫০</span>
+
+            <span class="text-gray-400 line-through text-sm">৳১৩০০</span>
+
+          </div>
+
+          <button onclick="openOrderModal('প্রিমিয়াম পাঞ্জাবি')"
+
+            class="w-full bg-primary hover:bg-primary-dark text-white py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2">
+
+            <i class="fas fa-shopping-cart"></i> অর্ডার করুন
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Product 2 -->
+
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="relative product-img-wrap aspect-[4/5]">
+
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjbhAK9EWSQ2GUmK6nCqOL4LeyiEujSe7gSgNbCbCX6padAr1TVE8HIeVb7FbZc6Hq2NQ1LRTadSdH_CEv7wL3oaWUgycABbePonOKGcWO6sf8fIImHs25a9zp44duSq3Yzz5524c2wyu-VYkHGbJFxL4aIzIeJ4tSjoXu4X3XeyZMJ2MINuiVDzz6R9F8Q/s1000/1000069022.jpg"
+
+            alt="কটন টি-শার্ট" class="w-full h-full object-cover zoom-img"
+
+            onclick="openImageZoom(this.src)">
+
+          <div class="absolute top-3 left-3 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">নতুন</div>
+
+          <button class="absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-md hover:text-primary transition-colors">
+
+            <i class="far fa-heart text-gray-400"></i>
+
+          </button>
+
+        </div>
+
+        <div class="p-4">
+
+          <h3 class="font-bold text-gray-900 text-base mb-1">প্রিমিয়াম সুতি পাঞ্জাবি</h3>
+
+          <div class="flex items-center gap-1 mb-2">
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <i class="fas fa-star-half-alt star-filled text-xs"></i>
+
+            <span class="text-xs text-gray-500 ml-1">(৩২১)</span>
+
+          </div>
+
+          <div class="flex items-center gap-2 mb-3">
+
+            <span class="text-primary text-xl font-bold">৳৯৯৯</span>
+
+            <span class="text-gray-400 line-through text-sm">৳১৩৫০</span>
+
+          </div>
+
+          <button onclick="openOrderModal('প্রিমিয়াম সুতি পাঞ্জাবি')"
+
+            class="w-full bg-primary hover:bg-primary-dark text-white py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2">
+
+            <i class="fas fa-shopping-cart"></i> অর্ডার করুন
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Product 3 -->
+
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="200">
+
+        <div class="relative product-img-wrap aspect-[4/5]">
+
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhr10iwIyfsYIxDFzzSxcqSV-_yZm6hnv4Tz0B4MUg2p7c1QcYQmOs3nQIWlhkEhPckJEI9mtdQbmlYnRRpx-wbjhEki4-9aSW5iYznFg69K4ov_73Sr1aBfTS5tH-f0GzzDQXSaTplo6CMj6bWT2mJZE5HNzeUrKl5RMTb-ywUhWqnVmt6nTMyXVIZ3566/s533/1000069021.png"
+
+            alt="স্লিম ফিট প্যান্ট" class="w-full h-full object-cover zoom-img"
+
+            onclick="openImageZoom(this.src)">
+
+          <div class="absolute top-3 left-3 bg-primary text-white text-xs font-bold px-2 py-1 rounded-full">হট</div>
+
+          <button class="absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-md hover:text-primary transition-colors">
+
+            <i class="far fa-heart text-gray-400"></i>
+
+          </button>
+
+        </div>
+
+        <div class="p-4">
+
+          <h3 class="font-bold text-gray-900 text-base mb-1">প্রিমিয়াম দুটি কম্ব প্যাকেজ</h3>
+
+          <div class="flex items-center gap-1 mb-2">
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <span class="text-xs text-gray-500 ml-1">(২৮৯)</span>
+
+          </div>
+
+          <div class="flex items-center gap-2 mb-3">
+
+            <span class="text-primary text-xl font-bold">৳১২৫০</span>
+
+            <span class="text-gray-400 line-through text-sm">৳১৬৫০</span>
+
+          </div>
+
+          <button onclick="openOrderModal('প্রিমিয়াম দুটি কম্ব প্যাকেজ')"
+
+            class="w-full bg-primary hover:bg-primary-dark text-white py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2">
+
+            <i class="fas fa-shopping-cart"></i> অর্ডার করুন
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Product 4 - Combo -->
+
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-md border-2 border-gold" data-aos="fade-up" data-aos-delay="300">
+
+        <div class="relative product-img-wrap aspect-[4/5]">
+
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi2qXKiW_7A3IRRwJ-uKKLELMCRWhHTsGypBdiu-BsC5sxVcI4mvOnlCeLHABAkrVS-4WzaV3RXpczlnna-42RpeIQF43Jo_QO_9pIJx0Cj2qPsXcjuT-kpsalQoYbtVL_ivm4Mszt0wBgiVp3pF0iSjR69QiSbwmLwKof5Nk2tEemqHZ41ExbRShQZ39NH/s1200/1000069020.jpg"
+
+            alt="কম্বো প্যাক" class="w-full h-full object-cover zoom-img"
+
+            onclick="openImageZoom(this.src)">
+
+          <div class="absolute top-3 left-3 bg-gold text-black text-xs font-bold px-2 py-1 rounded-full">কম্বো</div>
+
+          <div class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">-৪০%</div>
+
+        </div>
+
+        <div class="p-4">
+
+          <h3 class="font-bold text-gray-900 text-base mb-1">সুপার কম্বো প্যাক (২টি)</h3>
+
+          <div class="flex items-center gap-1 mb-2">
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <i class="fas fa-star star-filled text-xs"></i>
+
+            <span class="text-xs text-gray-500 ml-1">(৬৭২)</span>
+
+          </div>
+
+          <div class="flex items-center gap-2 mb-3">
+
+            <span class="text-primary text-xl font-bold">৳১৩২০</span>
+
+            <span class="text-gray-400 line-through text-sm">৳১৮৭০</span>
+
+          </div>
+
+          <button onclick="openOrderModal('সুপার কম্বো প্যাক (২টি)')"
+
+            class="w-full bg-gold hover:bg-yellow-500 text-black py-2.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2">
+
+            <i class="fas fa-shopping-cart"></i> এখনই অর্ডার করুন
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+
+    </div>
+
+
+
+    <!-- More products row -->
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+
+      <!-- Product 5 -->
+
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="0">
+
+        <div class="relative product-img-wrap aspect-[4/5]">
+
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjpIzTpIhWXSHW8Wxx3txszNZwE18stQ8eX5Xo78YQDOQHAmQHMe2UQdSgpoXljWpJhq8xh7DRGOete0N2I5IwjORvvAm2de-J9PX7ICgXLYWuclgSSEDJ8jX5BaUdh7ExSLu66XFBcp-7WdKhGFwIfqbsW6TeYrOkKEW9T_YUyIfUMiOJGAcWWCbHwM-Tm/s740/1000068988.jpg"
+
+            alt="পোলো শার্ট" class="w-full h-full object-cover zoom-img" onclick="openImageZoom(this.src)">
+
+          <div class="absolute top-3 left-3 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-full">পোলো</div>
+
+        </div>
+
+        <div class="p-4">
+
+          <h3 class="font-bold text-gray-900 text-base mb-1">প্রিমিয়াম পোলো টি-শার্ট </h3>
+
+          <div class="flex items-center gap-1 mb-2">
+
+            <i class="fas fa-star star-filled text-xs"></i><i class="fas fa-star star-filled text-xs"></i><i class="fas fa-star star-filled text-xs"></i><i class="fas fa-star star-filled text-xs"></i><i class="fas fa-star star-filled text-xs"></i>
+
+            <span class="text-xs text-gray-500 ml-1">(১৯৪)</span>
+
+          </div>
+
+          <div class="flex items-center gap-2 mb-3">
+
+            <span class="text-primary text-xl font-bold">৳৪৭০</span>
+
+            <span class="text-gray-400 line-through text-sm">৳৯০০</span>
+
+          </div>
+
+          <button onclick="openOrderModal('প্রিমিয়াম পোলো টি-শার্ট')"
+
+            class="w-full bg-primary hover:bg-primary-dark text-white py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2">
+
+            <i class="fas fa-shopping-cart"></i> অর্ডার করুন
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Product 6 -->
+
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="relative product-img-wrap aspect-[4/5]">
+
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiQwVvjwf6fcrF_3buv5Y6wS2zx4cr6f71JwuZYn7AfUQAZb_yMkQBchwEfAvsu4oJnbxnYj7HqtLiG3X6iO1IV4nPQBKYUNuIh0Br49_Zf24etsC130Cq3JXvzflTOfpB4Dn8na9Tp2TA9yNZPOx0Y4RgJ5nHbsH8I9CGR7W6h4wGxBGSZjcbSN9lGkANW/s1024/1000068987.jpg"
+
+            alt="ক্যাজুয়াল শার্ট" class="w-full h-full object-cover zoom-img" onclick="openImageZoom(this.src)">
+
+          <div class="absolute top-3 left-3 bg-purple-500 text-white text-xs font-bold px-2 py-1 rounded-full">ট্রেন্ডি</div>
+
+        </div>
+
+        <div class="p-4">
+
+          <h3 class="font-bold text-gray-900 text-base mb-1">ক্যাজুয়াল প্রিমিয়াম টি-শার্ট</h3>
+
+          <div class="flex items-center gap-1 mb-2">
+
+            <i class="fas fa-star star-filled text-xs"></i><i class="fas fa-star star-filled text-xs"></i><i class="fas fa-star star-filled text-xs"></i><i class="fas fa-star star-filled text-xs"></i><i class="fas fa-star-half-alt star-filled text-xs"></i>
+
+            <span class="text-xs text-gray-500 ml-1">(২৩৭)</span>
+
+          </div>
+
+          <div class="flex items-center gap-2 mb-3">
+
+            <span class="text-primary text-xl font-bold">৳৫২০</span>
+
+            <span class="text-gray-400 line-through text-sm">৳৮৬০</span>
+
+          </div>
+
+          <button onclick="openOrderModal('ক্যাজুয়াল প্রেমিয়াম টি-শার্ট')"
+
+            class="w-full bg-primary hover:bg-primary-dark text-white py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2">
+
+            <i class="fas fa-shopping-cart"></i> অর্ডার করুন
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Product 7 -->
+
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="200">
+
+        <div class="relative product-img-wrap aspect-[4/5]">
+
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEicWV8qhgJ4FnoPVsXvIQQJ3FA5dGOCA7Gtm6yp3AAvZI7r0IjA4vBeQJ72mPuGfqsTNXwAl7pNtoIj_CvjfK2y_O_NFfMGoM5Qf1FV4hpyDw33fsevfgiI-UucuNtcV4HB-r2fCmr7rxPlZ-T2aaW1dvZ1jZ_EWTMWSKLyxxDRLRoNCUAaLD61YCmAUcja/s1070/1000068985.jpg"
+
+            alt="স্মার্ট ক্যাজুয়াল" class="w-full h-full object-cover zoom-img" onclick="openImageZoom(this.src)">
+
+          <div class="absolute top-3 left-3 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-full">-২৫%</div>
+
+        </div>
+
+        <div class="p-4">
+
+          <h3 class="font-bold text-gray-900 text-base mb-1">স্মার্ট ক্যাজুয়াল টি-শার্ট</h3>
+
+          <div class="flex items-center gap-1 mb-2">
+
+            <i class="fas fa-star star-filled text-xs"></i><i class="fas fa-star star-filled text-xs"></i><i class="fas fa-star star-filled text-xs"></i><i class="fas fa-star star-filled text-xs"></i><i class="fas fa-star star-filled text-xs"></i>
+
+            <span class="text-xs text-gray-500 ml-1">(৩৫৬)</span>
+
+          </div>
+
+          <div class="flex items-center gap-2 mb-3">
+
+            <span class="text-primary text-xl font-bold">৳৪৫০</span>
+
+            <span class="text-gray-400 line-through text-sm">৳৭৮০</span>
+
+          </div>
+
+          <button onclick="openOrderModal('স্মার্ট ক্যাজুয়াল টি-শার্ট')"
+
+            class="w-full bg-primary hover:bg-primary-dark text-white py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2">
+
+            <i class="fas fa-shopping-cart"></i> অর্ডার করুন
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Product 8 - Big Combo -->
+
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-md border-2 border-primary" data-aos="fade-up" data-aos-delay="300">
+
+        <div class="bg-primary text-white text-center text-xs font-bold py-1.5 tracking-wide">⭐ বেস্টসেলার</div>
+
+        <div class="relative product-img-wrap aspect-[4/5]">
+
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhXRocYZlbbMQu9pumo2Q8yZseWfDo_1FQhKzvoPoq6vWFq1d4PqdylZvQmcKmKfl66XjV72yZU1E2rwJyqh2S4gpHGbgL_P5AuvbCKinwbSBwKf9eRBpwlan4Fb7GjKHXYYNtFS-8n3ER6rs7n35KxhVCdxHPzlGHErbZ_cLxe5vqBmmUHv9FVFQAewX_d/s1000/1000069023.jpg"
+
+            alt="ফ্যামিলি কম্বো" class="w-full h-full object-cover zoom-img" onclick="openImageZoom(this.src)">
+
+          <div class="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-full">-৫০%</div>
+
+        </div>
+
+        <div class="p-4">
+
+          <h3 class="font-bold text-gray-900 text-base mb-1">প্রিমিয়াম পাঞ্জাবি</h3>
+
+          <div class="flex items-center gap-1 mb-2">
+
+            <i class="fas fa-star star-filled text-xs"></i><i class="fas fa-star star-filled text-xs"></i><i class="fas fa-star star-filled text-xs"></i><i class="fas fa-star star-filled text-xs"></i><i class="fas fa-star star-filled text-xs"></i>
+
+            <span class="text-xs text-gray-500 ml-1">(৮৩৪)</span>
+
+          </div>
+
+          <div class="flex items-center gap-2 mb-3">
+
+            <span class="text-primary text-xl font-bold">৳৯৫০</span>
+
+            <span class="text-gray-400 line-through text-sm">৳১৩০০</span>
+
+          </div>
+
+          <button onclick="openOrderModal('প্রিমিয়াম পাঞ্জাবি')"
+
+            class="w-full bg-primary hover:bg-primary-dark text-white py-2.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2">
+
+            <i class="fas fa-shopping-cart"></i> অর্ডার করুন
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ===== CATEGORY SECTION ===== -->
+
+<section id="categories" class="py-16 bg-white">
+
+  <div class="max-w-7xl mx-auto px-4">
+
+    <div class="text-center mb-12" data-aos="fade-up">
+
+      <span class="text-primary font-semibold text-sm uppercase tracking-widest">ব্রাউজ করুন</span>
+
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">ক্যাটাগরি</h2>
+
+      <div class="w-16 h-1 bg-primary mx-auto mt-4 rounded-full"></div>
+
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+
+      <div class="cat-card text-center cursor-pointer" data-aos="zoom-in" data-aos-delay="0" onclick="openOrderModal('শার্ট')">
+
+        <div class="bg-red-50 hover:bg-primary group rounded-2xl p-6 transition-all">
+
+          <i class="fas fa-shirt text-4xl text-primary group-hover:text-white mb-3 block transition-colors"></i>
+
+          <h3 class="font-bold text-gray-800 group-hover:text-white transition-colors">শার্ট</h3>
+
+          <p class="text-xs text-gray-500 group-hover:text-red-200 mt-1 transition-colors">২৫+ স্টাইল</p>
+
+        </div>
+
+      </div>
+
+      <div class="cat-card text-center cursor-pointer" data-aos="zoom-in" data-aos-delay="50" onclick="openOrderModal('টি-শার্ট')">
+
+        <div class="bg-red-50 hover:bg-primary group rounded-2xl p-6 transition-all">
+
+          <i class="fas fa-tshirt text-4xl text-primary group-hover:text-white mb-3 block transition-colors"></i>
+
+          <h3 class="font-bold text-gray-800 group-hover:text-white transition-colors">টি-শার্ট</h3>
+
+          <p class="text-xs text-gray-500 group-hover:text-red-200 mt-1 transition-colors">৩০+ ডিজাইন</p>
+
+        </div>
+
+      </div>
+
+      <div class="cat-card text-center cursor-pointer" data-aos="zoom-in" data-aos-delay="100" onclick="openOrderModal('প্যান্ট')">
+
+        <div class="bg-red-50 hover:bg-primary group rounded-2xl p-6 transition-all">
+
+          <i class="fas fa-person text-4xl text-primary group-hover:text-white mb-3 block transition-colors"></i>
+
+          <h3 class="font-bold text-gray-800 group-hover:text-white transition-colors">প্যান্ট</h3>
+
+          <p class="text-xs text-gray-500 group-hover:text-red-200 mt-1 transition-colors">২০+ কালার</p>
+
+        </div>
+
+      </div>
+
+      <div class="cat-card text-center cursor-pointer" data-aos="zoom-in" data-aos-delay="150" onclick="openOrderModal('পোলো শার্ট')">
+
+        <div class="bg-red-50 hover:bg-primary group rounded-2xl p-6 transition-all">
+
+          <i class="fas fa-star text-4xl text-primary group-hover:text-white mb-3 block transition-colors"></i>
+
+          <h3 class="font-bold text-gray-800 group-hover:text-white transition-colors">পোলো</h3>
+
+          <p class="text-xs text-gray-500 group-hover:text-red-200 mt-1 transition-colors">১৫+ ভ্যারিয়েন্ট</p>
+
+        </div>
+
+      </div>
+
+      <div class="cat-card text-center cursor-pointer" data-aos="zoom-in" data-aos-delay="200" onclick="openOrderModal('কম্বো প্যাক')">
+
+        <div class="bg-gold bg-opacity-20 hover:bg-gold group rounded-2xl p-6 transition-all">
+
+          <i class="fas fa-box-open text-4xl text-yellow-600 group-hover:text-black mb-3 block transition-colors"></i>
+
+          <h3 class="font-bold text-gray-800 group-hover:text-black transition-colors">কম্বো প্যাক</h3>
+
+          <p class="text-xs text-gray-500 group-hover:text-gray-700 mt-1 transition-colors">বিশেষ ছাড়!</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ===== GALLERY SLIDER ===== -->
+
+<section class="py-16 bg-gray-900">
+
+  <div class="max-w-7xl mx-auto px-4">
+
+    <div class="text-center mb-10" data-aos="fade-up">
+
+      <span class="text-gold font-semibold text-sm uppercase tracking-widest">গ্যালারি</span>
+
+      <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">প্রোডাক্ট গ্যালারি</h2>
+
+    </div>
+
+    <div class="relative overflow-hidden rounded-2xl">
+
+      <div id="sliderTrack" class="slider-track">
+
+        <div class="slide">
+
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg2sOkiEperVH2uEntRVYso9fdw5Qexn6m7JT1-Jwul8S9IA_e6u1gLLBNjfliyAtnNkW_LFY3kNBDZnjtWnQi5curAr7zf85FuC_ZYfGRABiic5LxPubpC97Na83_Tqcf004M0FV8DorTJM2IrwJMQO3FXKqDLezHPTXkFyKKxeeqgp0AlpSjcxYRqAyLh/s4320/1000068981.jpg"
+
+            alt="Gallery 1" class="w-full h-[400px] md:h-[500px] object-cover">
+
+        </div>
+
+        <div class="slide">
+
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhXRocYZlbbMQu9pumo2Q8yZseWfDo_1FQhKzvoPoq6vWFq1d4PqdylZvQmcKmKfl66XjV72yZU1E2rwJyqh2S4gpHGbgL_P5AuvbCKinwbSBwKf9eRBpwlan4Fb7GjKHXYYNtFS-8n3ER6rs7n35KxhVCdxHPzlGHErbZ_cLxe5vqBmmUHv9FVFQAewX_d/s1000/1000069023.jpg"
+
+            alt="Gallery 2" class="w-full h-[400px] md:h-[500px] object-cover">
+
+        </div>
+
+        <div class="slide">
+
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjbhAK9EWSQ2GUmK6nCqOL4LeyiEujSe7gSgNbCbCX6padAr1TVE8HIeVb7FbZc6Hq2NQ1LRTadSdH_CEv7wL3oaWUgycABbePonOKGcWO6sf8fIImHs25a9zp44duSq3Yzz5524c2wyu-VYkHGbJFxL4aIzIeJ4tSjoXu4X3XeyZMJ2MINuiVDzz6R9F8Q/s1000/1000069022.jpg"
+
+            alt="Gallery 3" class="w-full h-[400px] md:h-[500px] object-cover">
+
+        </div>
+
+        <div class="slide">
+
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi2qXKiW_7A3IRRwJ-uKKLELMCRWhHTsGypBdiu-BsC5sxVcI4mvOnlCeLHABAkrVS-4WzaV3RXpczlnna-42RpeIQF43Jo_QO_9pIJx0Cj2qPsXcjuT-kpsalQoYbtVL_ivm4Mszt0wBgiVp3pF0iSjR69QiSbwmLwKof5Nk2tEemqHZ41ExbRShQZ39NH/s1200/1000069020.jpg"
+
+            alt="Gallery 4" class="w-full h-[400px] md:h-[500px] object-cover">
+
+        </div>
+
+        <div class="slide">
+
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjpIzTpIhWXSHW8Wxx3txszNZwE18stQ8eX5Xo78YQDOQHAmQHMe2UQdSgpoXljWpJhq8xh7DRGOete0N2I5IwjORvvAm2de-J9PX7ICgXLYWuclgSSEDJ8jX5BaUdh7ExSLu66XFBcp-7WdKhGFwIfqbsW6TeYrOkKEW9T_YUyIfUMiOJGAcWWCbHwM-Tm/s740/1000068988.jpg"
+
+            alt="Gallery 5" class="w-full h-[400px] md:h-[500px] object-cover">
+
+        </div>
+
+      </div>
+
+      <button id="prevSlide" onclick="changeSlide(-1)"
+
+        class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-black bg-opacity-50 hover:bg-primary text-white rounded-full flex items-center justify-center transition-all">
+
+        <i class="fas fa-chevron-left"></i>
+
+      </button>
+
+      <button id="nextSlide" onclick="changeSlide(1)"
+
+        class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-black bg-opacity-50 hover:bg-primary text-white rounded-full flex items-center justify-center transition-all">
+
+        <i class="fas fa-chevron-right"></i>
+
+      </button>
+
+      <div id="sliderDots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2"></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ===== WHY CHOOSE US ===== -->
+
+<section class="py-16 bg-primary text-white">
+
+  <div class="max-w-7xl mx-auto px-4">
+
+    <div class="text-center mb-12" data-aos="fade-up">
+
+      <span class="text-gold font-semibold text-sm uppercase tracking-widest">আমাদের সুবিধা</span>
+
+      <h2 class="text-3xl md:text-4xl font-bold mt-2">কেন আমাদের বেছে নেবেন?</h2>
+
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <div class="text-center p-6 bg-white bg-opacity-10 rounded-2xl hover:bg-opacity-20 transition-all" data-aos="fade-up" data-aos-delay="0">
+
+        <div class="w-16 h-16 bg-gold rounded-2xl flex items-center justify-center mx-auto mb-4">
+
+          <i class="fas fa-medal text-black text-2xl"></i>
+
+        </div>
+
+        <h3 class="text-xl font-bold mb-2">প্রিমিয়াম মান</h3>
+
+        <p class="text-red-200 text-sm leading-relaxed">আমরা ব্যবহার করি সর্বোচ্চ মানের কাপড় এবং থ্রেড যা দীর্ঘস্থায়ী।</p>
+
+      </div>
+
+      <div class="text-center p-6 bg-white bg-opacity-10 rounded-2xl hover:bg-opacity-20 transition-all" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="w-16 h-16 bg-gold rounded-2xl flex items-center justify-center mx-auto mb-4">
+
+          <i class="fas fa-truck-fast text-black text-2xl"></i>
+
+        </div>
+
+        <h3 class="text-xl font-bold mb-2">দ্রুত ডেলিভারি</h3>
+
+        <p class="text-red-200 text-sm leading-relaxed">সারাদেশে মাত্র ৪৮-৭২ ঘণ্টায় ডেলিভারি। ঢাকায় ২৪ ঘণ্টায়!</p>
+
+      </div>
+
+      <div class="text-center p-6 bg-white bg-opacity-10 rounded-2xl hover:bg-opacity-20 transition-all" data-aos="fade-up" data-aos-delay="200">
+
+        <div class="w-16 h-16 bg-gold rounded-2xl flex items-center justify-center mx-auto mb-4">
+
+          <i class="fas fa-rotate-left text-black text-2xl"></i>
+
+        </div>
+
+        <h3 class="text-xl font-bold mb-2">সহজ রিটার্ন</h3>
+
+        <p class="text-red-200 text-sm leading-relaxed">পণ্যে সমস্যা হলে ৭ দিনের মধ্যে বিনামূল্যে রিটার্ন করুন।</p>
+
+      </div>
+
+      <div class="text-center p-6 bg-white bg-opacity-10 rounded-2xl hover:bg-opacity-20 transition-all" data-aos="fade-up" data-aos-delay="300">
+
+        <div class="w-16 h-16 bg-gold rounded-2xl flex items-center justify-center mx-auto mb-4">
+
+          <i class="fas fa-headset text-black text-2xl"></i>
+
+        </div>
+
+        <h3 class="text-xl font-bold mb-2">২৪/৭ সাপোর্ট</h3>
+
+        <p class="text-red-200 text-sm leading-relaxed">যেকোনো সমস্যায় আমাদের সাপোর্ট টিম সবসময় আপনার পাশে।</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ===== DELIVERY & RETURN POLICY ===== -->
+
+<section class="py-16 bg-white">
+
+  <div class="max-w-7xl mx-auto px-4">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+      <div class="bg-green-50 border border-green-200 rounded-2xl p-6" data-aos="fade-right">
+
+        <div class="flex items-center gap-3 mb-4">
+
+          <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center">
+
+            <i class="fas fa-truck text-white text-xl"></i>
+
+          </div>
+
+          <h3 class="text-xl font-bold text-gray-900">ডেলিভারি তথ্য</h3>
+
+        </div>
+
+        <ul class="space-y-3 text-gray-700 text-sm">
+
+          <li class="flex items-start gap-2"><i class="fas fa-check-circle text-green-500 mt-0.5"></i><span><strong>ঢাকা সিটি:</strong> ৬০ টাকা, ২৪ ঘণ্টায় ডেলিভারি</span></li>
+
+          <li class="flex items-start gap-2"><i class="fas fa-check-circle text-green-500 mt-0.5"></i><span><strong>সারাদেশ:</strong> ১২০ টাকা, ৪৮-৭২ ঘণ্টায়</span></li>
+
+          <li class="flex items-start gap-2"><i class="fas fa-check-circle text-green-500 mt-0.5"></i><span><strong>৫০০+ টাকার অর্ডারে:</strong> বিনামূল্যে ডেলিভারি!</span></li>
+
+          <li class="flex items-start gap-2"><i class="fas fa-check-circle text-green-500 mt-0.5"></i><span>অর্ডার কনফার্মের পর SMS পাবেন</span></li>
+
+        </ul>
+
+      </div>
+
+      <div class="bg-blue-50 border border-blue-200 rounded-2xl p-6" data-aos="fade-left">
+
+        <div class="flex items-center gap-3 mb-4">
+
+          <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center">
+
+            <i class="fas fa-rotate-left text-white text-xl"></i>
+
+          </div>
+
+          <h3 class="text-xl font-bold text-gray-900">রিটার্ন পলিসি</h3>
+
+        </div>
+
+        <ul class="space-y-3 text-gray-700 text-sm">
+
+          <li class="flex items-start gap-2"><i class="fas fa-check-circle text-blue-500 mt-0.5"></i><span>পণ্য পাওয়ার <strong>৭ দিনের</strong> মধ্যে রিটার্ন করুন</span></li>
+
+          <li class="flex items-start gap-2"><i class="fas fa-check-circle text-blue-500 mt-0.5"></i><span>ত্রুটিপূর্ণ পণ্যে <strong>বিনামূল্যে</strong> রিটার্ন</span></li>
+
+          <li class="flex items-start gap-2"><i class="fas fa-check-circle text-blue-500 mt-0.5"></i><span>রিফান্ড ৩-৫ কার্যদিবসে প্রদান করা হয়</span></li>
+
+          <li class="flex items-start gap-2"><i class="fas fa-check-circle text-blue-500 mt-0.5"></i><span>ট্যাগ এবং প্যাকেজিং অক্ষুণ্ণ রাখতে হবে</span></li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ===== CUSTOMER REVIEWS ===== -->
+
+<section id="reviews" class="py-16 bg-gray-50">
+
+  <div class="max-w-7xl mx-auto px-4">
+
+    <div class="text-center mb-12" data-aos="fade-up">
+
+      <span class="text-primary font-semibold text-sm uppercase tracking-widest">কাস্টমার ফিডব্যাক</span>
+
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">কাস্টমার রিভিউ</h2>
+
+      <div class="flex items-center justify-center gap-2 mt-4">
+
+        <div class="flex gap-1">
+
+          <i class="fas fa-star text-yellow-400 text-xl"></i>
+
+          <i class="fas fa-star text-yellow-400 text-xl"></i>
+
+          <i class="fas fa-star text-yellow-400 text-xl"></i>
+
+          <i class="fas fa-star text-yellow-400 text-xl"></i>
+
+          <i class="fas fa-star text-yellow-400 text-xl"></i>
+
+        </div>
+
+        <span class="text-gray-600 font-semibold">৪.৯/৫ (২৫০০+ রিভিউ)</span>
+
+      </div>
+
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <div class="bg-white rounded-2xl p-6 shadow-md" data-aos="fade-up" data-aos-delay="0">
+
+        <div class="flex items-center gap-3 mb-4">
+
+          <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-lg">র</div>
+
+          <div>
+
+            <p class="font-bold text-gray-900">রাহেলা বেগম</p>
+
+            <p class="text-xs text-gray-500">ঢাকা, বাংলাদেশ</p>
+
+          </div>
+
+          <div class="ml-auto">
+
+            <div class="flex gap-0.5">
+
+              <i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <p class="text-gray-600 text-sm leading-relaxed">"অসাধারণ কোয়ালিটির শার্ট! কাপড়ের মান অনেক ভালো। ডেলিভারি মাত্র ২ দিনে পেয়েছি। অবশ্যই আবার অর্ডার করব।"</p>
+
+        <div class="flex items-center gap-2 mt-3">
+
+          <span class="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded-full font-medium">✓ যাচাইকৃত ক্রেতা</span>
+
+        </div>
+
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-md" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="flex items-center gap-3 mb-4">
+
+          <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-lg">ক</div>
+
+          <div>
+
+            <p class="font-bold text-gray-900">করিম সাহেব</p>
+
+            <p class="text-xs text-gray-500">চট্টগ্রাম</p>
+
+          </div>
+
+          <div class="ml-auto">
+
+            <div class="flex gap-0.5">
+
+              <i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <p class="text-gray-600 text-sm leading-relaxed">"কম্বো প্যাকটি পেয়ে অনেক খুশি। তিনটি পোশাকই সুন্দর এবং দাম অনুযায়ী মান অনেক ভালো। সার্ভিসও চমৎকার!"</p>
+
+        <div class="flex items-center gap-2 mt-3">
+
+          <span class="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded-full font-medium">✓ যাচাইকৃত ক্রেতা</span>
+
+        </div>
+
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-md" data-aos="fade-up" data-aos-delay="200">
+
+        <div class="flex items-center gap-3 mb-4">
+
+          <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold text-lg">স</div>
+
+          <div>
+
+            <p class="font-bold text-gray-900">সাবরিনা আক্তার</p>
+
+            <p class="text-xs text-gray-500">সিলেট</p>
+
+          </div>
+
+          <div class="ml-auto">
+
+            <div class="flex gap-0.5">
+
+              <i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star-half-alt text-yellow-400 text-sm"></i>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <p class="text-gray-600 text-sm leading-relaxed">"পোলো শার্টটি দেখতে এবং পরতে দুটোই সুন্দর। সাইজ গাইড ফলো করে অর্ডার দিয়েছিলাম, পারফেক্ট ফিট হয়েছে।"</p>
+
+        <div class="flex items-center gap-2 mt-3">
+
+          <span class="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded-full font-medium">✓ যাচাইকৃত ক্রেতা</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ===== FAQ SECTION ===== -->
+
+<section id="faq" class="py-16 bg-white">
+
+  <div class="max-w-3xl mx-auto px-4">
+
+    <div class="text-center mb-12" data-aos="fade-up">
+
+      <span class="text-primary font-semibold text-sm uppercase tracking-widest">সাধারণ প্রশ্ন</span>
+
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">FAQ</h2>
+
+      <div class="w-16 h-1 bg-primary mx-auto mt-4 rounded-full"></div>
+
+    </div>
+
+    <div class="space-y-4" id="faqContainer">
+
+      <div class="faq-item border border-gray-200 rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="0">
+
+        <button class="faq-btn w-full text-left flex items-center justify-between p-5 font-semibold text-gray-900 hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+
+          <span>অর্ডার করার পর কতদিনে ডেলিভারি পাব?</span>
+
+          <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+
+        </button>
+
+        <div class="faq-answer hidden px-5 pb-5 text-gray-600 text-sm leading-relaxed">
+
+          ঢাকার মধ্যে ২৪ ঘণ্টায় এবং সারাদেশে ৪৮-৭২ ঘণ্টার মধ্যে ডেলিভারি দেওয়া হয়। অর্ডার কনফার্মের পর আপনাকে SMS-এ ট্র্যাকিং নম্বর পাঠানো হবে।
+
+        </div>
+
+      </div>
+
+      <div class="faq-item border border-gray-200 rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="50">
+
+        <button class="faq-btn w-full text-left flex items-center justify-between p-5 font-semibold text-gray-900 hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+
+          <span>পেমেন্ট কিভাবে করতে পারি?</span>
+
+          <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+
+        </button>
+
+        <div class="faq-answer hidden px-5 pb-5 text-gray-600 text-sm leading-relaxed">
+
+          আমরা ক্যাশ অন ডেলিভারি, বিকাশ এবং নগদ পেমেন্ট গ্রহণ করি। বিকাশে পেমেন্ট করলে ৫% অতিরিক্ত ছাড় পাবেন!
+
+        </div>
+
+      </div>
+
+      <div class="faq-item border border-gray-200 rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+
+        <button class="faq-btn w-full text-left flex items-center justify-between p-5 font-semibold text-gray-900 hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+
+          <span>পণ্য পছন্দ না হলে কি ফেরত দেওয়া যাবে?</span>
+
+          <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+
+        </button>
+
+        <div class="faq-answer hidden px-5 pb-5 text-gray-600 text-sm leading-relaxed">
+
+          হ্যাঁ, পণ্য পাওয়ার ৭ দিনের মধ্যে যদি কোনো ত্রুটি থাকে বা সাইজ সমস্যা হয় তাহলে বিনামূল্যে রিটার্ন করতে পারবেন। তবে পণ্যের ট্যাগ এবং প্যাকেজিং অক্ষুণ্ণ থাকতে হবে।
+
+        </div>
+
+      </div>
+
+      <div class="faq-item border border-gray-200 rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="150">
+
+        <button class="faq-btn w-full text-left flex items-center justify-between p-5 font-semibold text-gray-900 hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+
+          <span>সাইজ চার্ট কোথায় পাব?</span>
+
+          <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+
+        </button>
+
+        <div class="faq-answer hidden px-5 pb-5 text-gray-600 text-sm leading-relaxed">
+
+          অর্ডার মডালে সাইজ সিলেক্ট করার সময় S, M, L, XL, XXL অপশন থাকে। সাধারণত বাংলাদেশের স্ট্যান্ডার্ড সাইজ ফলো করা হয়। সন্দেহ হলে WhatsApp-এ যোগাযোগ করুন।
+
+        </div>
+
+      </div>
+
+      <div class="faq-item border border-gray-200 rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+
+        <button class="faq-btn w-full text-left flex items-center justify-between p-5 font-semibold text-gray-900 hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+
+          <span>পাইকারি বা বাল্ক অর্ডার কি পাওয়া যায়?</span>
+
+          <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+
+        </button>
+
+        <div class="faq-answer hidden px-5 pb-5 text-gray-600 text-sm leading-relaxed">
+
+          হ্যাঁ! ১০টির বেশি অর্ডারে বিশেষ ছাড় পাওয়া যায়। বিস্তারিত জানতে WhatsApp-এ +966505897743 নম্বরে যোগাযোগ করুন।
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ===== FOOTER ===== -->
+
+<footer class="bg-gray-900 text-white pt-16 pb-8">
+
+  <div class="max-w-7xl mx-auto px-4">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+
+      <div>
+
+        <div class="flex items-center gap-2 mb-4">
+
+          <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+
+            <i class="fas fa-tshirt text-white text-lg"></i>
+
+          </div>
+
+          <div>
+
+            <h3 class="text-xl font-bold text-white leading-none">Garments</h3>
+
+            <span class="text-xs text-gray-400">Shop</span>
+
+          </div>
+
+        </div>
+
+        <p class="text-gray-400 text-sm leading-relaxed mb-4">প্রিমিয়াম মানের পোশাকের জন্য আপনার বিশ্বস্ত ঠিকানা। সেরা মান, সেরা মূল্য।</p>
+
+        <div class="flex gap-3">
+
+          <a href="https://wa.me/966505897743" target="_blank" class="w-9 h-9 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center transition-colors">
+
+            <i class="fab fa-whatsapp text-sm"></i>
+
+          </a>
+
+          <a href="#" class="w-9 h-9 bg-blue-600 hover:bg-blue-700 rounded-full flex items-center justify-center transition-colors">
+
+            <i class="fab fa-facebook text-sm"></i>
+
+          </a>
+
+          <a href="#" class="w-9 h-9 bg-pink-500 hover:bg-pink-600 rounded-full flex items-center justify-center transition-colors">
+
+            <i class="fab fa-instagram text-sm"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <div>
+
+        <h4 class="font-bold text-white mb-4 text-lg">দ্রুত লিংক</h4>
+
+        <ul class="space-y-2 text-sm text-gray-400">
+
+          <li><a href="#home" class="hover:text-white transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-primary"></i>হোম</a></li>
+
+          <li><a href="#products" class="hover:text-white transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-primary"></i>প্রোডাক্ট</a></li>
+
+          <li><a href="#categories" class="hover:text-white transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-primary"></i>ক্যাটাগরি</a></li>
+
+          <li><a href="#reviews" class="hover:text-white transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-primary"></i>রিভিউ</a></li>
+
+          <li><a href="#faq" class="hover:text-white transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-primary"></i>FAQ</a></li>
+
+        </ul>
+
+      </div>
+
+      <div>
+
+        <h4 class="font-bold text-white mb-4 text-lg">পলিসি</h4>
+
+        <ul class="space-y-2 text-sm text-gray-400">
+
+          <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-primary"></i>ডেলিভারি পলিসি</a></li>
+
+          <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-primary"></i>রিটার্ন পলিসি</a></li>
+
+          <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-primary"></i>প্রাইভেসি পলিসি</a></li>
+
+          <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-primary"></i>শর্তাবলি</a></li>
+
+        </ul>
+
+      </div>
+
+      <div>
+
+        <h4 class="font-bold text-white mb-4 text-lg">যোগাযোগ</h4>
+
+        <ul class="space-y-3 text-sm text-gray-400">
+
+          <li class="flex items-start gap-2">
+
+            <i class="fab fa-whatsapp text-green-400 mt-0.5"></i>
+
+            <a href="https://wa.me/966505897743" target="_blank" class="hover:text-white">+966 505 897 743</a>
+
+          </li>
+
+          <li class="flex items-start gap-2">
+
+            <i class="fas fa-clock text-primary mt-0.5"></i>
+
+            <span>শনি-বৃহঃ: সকাল ৯টা - রাত ১০টা</span>
+
+          </li>
+
+          <li class="flex items-start gap-2">
+
+            <i class="fas fa-location-dot text-primary mt-0.5"></i>
+
+            <span>বাংলাদেশ</span>
+
+          </li>
+
+        </ul>
+
+        <button onclick="openOrderModal('প্রিমিয়াম পোশাক')"
+
+          class="mt-4 w-full bg-primary hover:bg-primary-dark text-white py-2.5 rounded-xl font-semibold text-sm transition-all">
+
+          এখনই অর্ডার করুন
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="border-t border-gray-800 pt-6 text-center text-gray-500 text-sm">
+
+      <p>&copy; 2024 Garments Shop. সকল স্বত্ব সংরক্ষিত।</p>
+
+    </div>
+
+  </div>
+
+</footer>
+
+
+
+<!-- ===== FLOATING WHATSAPP ===== -->
+
+<a href="https://wa.me/966505897743" target="_blank"
+
+  class="fixed bottom-24 right-4 md:right-6 z-40 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-lg whatsapp-float transition-all"
+
+  title="WhatsApp-এ যোগাযোগ করুন">
+
+  <i class="fab fa-whatsapp text-2xl"></i>
+
+</a>
+
+
+
+<!-- ===== SCROLL TO TOP ===== -->
+
+<button id="scrollTop" onclick="scrollToTop()"
+
+  class="fixed bottom-6 right-4 md:right-6 z-40 w-12 h-12 bg-primary hover:bg-primary-dark text-white rounded-full flex items-center justify-center shadow-lg transition-all opacity-0 pointer-events-none">
+
+  <i class="fas fa-chevron-up"></i>
+
+</button>
+
+
+
+<!-- ===== STICKY BUY NOW ===== -->
+
+<div id="stickyCTA" class="fixed bottom-0 left-0 right-0 z-30 md:hidden">
+
+  <div class="bg-white border-t border-gray-200 px-4 py-3 flex gap-3 shadow-lg">
+
+    <a href="https://wa.me/966505897743" target="_blank"
+
+      class="flex-1 flex items-center justify-center gap-2 bg-green-500 text-white py-3 rounded-xl font-semibold text-sm">
+
+      <i class="fab fa-whatsapp"></i> WhatsApp
+
+    </a>
+
+    <button onclick="openOrderModal('প্রিমিয়াম পোশাক')"
+
+      class="flex-2 flex-grow flex items-center justify-center gap-2 bg-primary text-white py-3 rounded-xl font-bold text-sm">
+
+      <i class="fas fa-shopping-cart"></i> এখনই অর্ডার করুন
+
+    </button>
+
+  </div>
+
+</div>
+
+
+
+<!-- ===== IMAGE ZOOM MODAL ===== -->
+
+<div id="imageZoomModal" class="fixed inset-0 z-[9500] bg-black bg-opacity-90 hidden items-center justify-center p-4" onclick="closeImageZoom()">
+
+  <img id="zoomImg" src="" alt="Zoomed" class="max-w-full max-h-full object-contain rounded-lg">
+
+  <button class="absolute top-4 right-4 text-white text-3xl hover:text-gray-300" onclick="closeImageZoom()">
+
+    <i class="fas fa-times"></i>
+
+  </button>
+
+</div>
+
+
+
+<!-- ===== EXIT INTENT POPUP ===== -->
+
+<div id="exitPopup" class="fixed inset-0 z-[8500] bg-black bg-opacity-70 hidden items-center justify-center p-4">
+
+  <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+
+    <div class="bg-primary p-6 text-white text-center">
+
+      <i class="fas fa-gift text-5xl mb-3 text-gold"></i>
+
+      <h3 class="text-2xl font-bold">থামুন! বিশেষ অফার!</h3>
+
+      <p class="text-red-200 mt-2">চলে যাওয়ার আগে এই অফারটি দেখুন</p>
+
+    </div>
+
+    <div class="p-6 text-center">
+
+      <p class="text-3xl font-bold text-primary mb-2">১৫% অতিরিক্ত ছাড়!</p>
+
+      <p class="text-gray-600 mb-4">কোড ব্যবহার করুন: <strong class="text-primary bg-red-50 px-2 py-1 rounded">SPECIAL15</strong></p>
+
+      <p class="text-xs text-gray-400 mb-4">* অফার সীমিত সময়ের জন্য</p>
+
+      <button onclick="openOrderModal('প্রিমিয়াম পোশাক'); closeExitPopup();"
+
+        class="w-full bg-primary text-white py-3 rounded-xl font-bold text-lg hover:bg-primary-dark transition-all mb-3">
+
+        অফার নিন!
+
+      </button>
+
+      <button onclick="closeExitPopup()" class="text-sm text-gray-400 hover:text-gray-600">না, ধন্যবাদ</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- ===== ORDER MODAL ===== -->
+
+<div id="orderModal">
+
+  <div class="modal-box bg-white rounded-2xl max-w-lg w-full mx-4 my-8 overflow-hidden shadow-2xl">
+
+
+
+    <!-- Modal Header -->
+
+    <div class="bg-primary p-5 text-white flex items-center justify-between">
+
+      <div>
+
+        <h3 class="text-xl font-bold">অর্ডার করুন</h3>
+
+        <p class="text-red-200 text-sm mt-0.5">সব তথ্য সঠিকভাবে পূরণ করুন</p>
+
+      </div>
+
+      <button onclick="closeOrderModal()" class="w-9 h-9 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-full flex items-center justify-center transition-all">
+
+        <i class="fas fa-times"></i>
+
+      </button>
+
+    </div>
+
+
+
+    <!-- Modal Body -->
+
+    <div class="p-5 max-h-[80vh] overflow-y-auto">
+
+
+
+      <!-- Product Info -->
+
+      <div class="bg-gray-50 rounded-xl p-4 mb-5 border border-gray-200">
+
+        <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+
+          <i class="fas fa-box text-primary"></i> প্রোডাক্ট তথ্য
+
+        </h4>
+
+        <div class="grid grid-cols-1 gap-3">
+
+          <div>
+
+            <label class="text-xs font-semibold text-gray-600 block mb-1">প্রোডাক্ট নাম *</label>
+
+            <input type="text" id="orderProduct" placeholder="প্রোডাক্ট নাম"
+
+              class="form-field w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none bg-white" readonly>
+
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+
+            <div>
+
+              <label class="text-xs font-semibold text-gray-600 block mb-1">কোয়ালিটি *</label>
+
+              <select id="orderQuality" class="form-field w-full border border-gray-300 rounded-xl px-3 py-3 text-sm focus:outline-none bg-white">
+
+                <option value="">বেছে নিন</option>
+
+                <option value="প্রিমিয়াম">প্রিমিয়াম</option>
+
+                <option value="স্ট্যান্ডার্ড">স্ট্যান্ডার্ড</option>
+
+                <option value="ইকোনমি">ইকোনমি</option>
+
+              </select>
+
+            </div>
+
+            <div>
+
+              <label class="text-xs font-semibold text-gray-600 block mb-1">কালার *</label>
+
+              <select id="orderColor" class="form-field w-full border border-gray-300 rounded-xl px-3 py-3 text-sm focus:outline-none bg-white">
+
+                <option value="">কালার</option>
+
+                <option value="সাদা">সাদা</option>
+
+                <option value="কালো">কালো</option>
+
+                <option value="নেভি ব্লু">নেভি</option>
+
+                <option value="আকাশি">আকাশি</option>
+
+                <option value="লাল">লাল</option>
+
+                <option value="সবুজ">সবুজ</option>
+
+                <option value="ধূসর">ধূসর</option>
+
+                <option value="মিশ্র">মিশ্র</option>
+
+              </select>
+
+            </div>
+
+            <div>
+
+              <label class="text-xs font-semibold text-gray-600 block mb-1">সাইজ *</label>
+
+              <select id="orderSize" class="form-field w-full border border-gray-300 rounded-xl px-3 py-3 text-sm focus:outline-none bg-white">
+
+                <option value="">সাইজ</option>
+
+                <option value="S">S</option>
+
+                <option value="M">M</option>
+
+                <option value="L">L</option>
+
+                <option value="XL">XL</option>
+
+                <option value="XXL">XXL</option>
+
+                <option value="XXXL">XXXL</option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Customer Info -->
+
+      <div class="bg-gray-50 rounded-xl p-4 mb-5 border border-gray-200">
+
+        <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+
+          <i class="fas fa-user text-primary"></i> কাস্টমার তথ্য
+
+        </h4>
+
+        <div class="space-y-3">
+
+          <div>
+
+            <label class="text-xs font-semibold text-gray-600 block mb-1">আপনার নাম *</label>
+
+            <input type="text" id="customerName" placeholder="আপনার পূর্ণ নাম লিখুন"
+
+              class="form-field w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none">
+
+          </div>
+
+          <div>
+
+            <label class="text-xs font-semibold text-gray-600 block mb-1">ফোন নম্বর * (01XXXXXXXXX)</label>
+
+            <input type="tel" id="customerPhone" placeholder="01XXXXXXXXX"
+
+              class="form-field w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none" maxlength="11">
+
+          </div>
+
+          <div>
+
+            <label class="text-xs font-semibold text-gray-600 block mb-1">পূর্ণ ঠিকানা *</label>
+
+            <textarea id="customerAddress" placeholder="বাড়ি নম্বর, রাস্তা, এলাকা, জেলা লিখুন" rows="3"
+
+              class="form-field w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none resize-none"></textarea>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Payment Method -->
+
+      <div class="bg-gray-50 rounded-xl p-4 mb-5 border border-gray-200">
+
+        <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+
+          <i class="fas fa-credit-card text-primary"></i> পেমেন্ট পদ্ধতি
+
+        </h4>
+
+        <div class="grid grid-cols-3 gap-2 mb-4">
+
+          <label class="payment-option-label cursor-pointer" onclick="selectPayment('ক্যাশ অন ডেলিভারি', this)">
+
+            <input type="radio" name="payment" value="ক্যাশ অন ডেলিভারি" class="hidden">
+
+            <div class="payment-opt border-2 border-gray-200 rounded-xl p-3 text-center hover:border-primary transition-all">
+
+              <i class="fas fa-money-bill-wave text-2xl text-green-600 mb-1 block"></i>
+
+              <span class="text-xs font-semibold text-gray-700">ক্যাশ অন<br>ডেলিভারি</span>
+
+            </div>
+
+          </label>
+
+          <label class="payment-option-label cursor-pointer" onclick="selectPayment('বিকাশ', this)">
+
+            <input type="radio" name="payment" value="বিকাশ" class="hidden">
+
+            <div class="payment-opt border-2 border-gray-200 rounded-xl p-3 text-center hover:border-pink-500 transition-all">
+
+              <div class="text-2xl mb-1">💳</div>
+
+              <span class="text-xs font-semibold text-gray-700">বিকাশ</span>
+
+            </div>
+
+          </label>
+
+          <label class="payment-option-label cursor-pointer" onclick="selectPayment('নগদ', this)">
+
+            <input type="radio" name="payment" value="নগদ" class="hidden">
+
+            <div class="payment-opt border-2 border-gray-200 rounded-xl p-3 text-center hover:border-orange-500 transition-all">
+
+              <div class="text-2xl mb-1">📱</div>
+
+              <span class="text-xs font-semibold text-gray-700">নগদ</span>
+
+            </div>
+
+          </label>
+
+        </div>
+
+
+
+        <!-- bKash Info Box -->
+
+        <div id="bkashInfoBox" class="payment-info-box bg-pink-50 border border-pink-200 rounded-xl p-4 mb-3">
+
+          <div class="flex items-center gap-2 mb-2">
+
+            <div class="w-8 h-8 bg-pink-500 rounded-full flex items-center justify-center text-white text-xs font-bold">bK</div>
+
+            <h5 class="font-bold text-pink-800">বিকাশ পেমেন্ট</h5>
+
+          </div>
+
+          <p class="text-sm text-pink-700 mb-2">পেমেন্ট করুন এই নম্বরে (Send Money):</p>
+
+          <div class="bg-white border border-pink-300 rounded-lg p-3 flex items-center justify-between">
+
+            <span class="text-lg font-bold text-pink-600" id="bkashNumber">01847236566</span>
+
+            <button onclick="copyNumber('bkashNumber')" class="text-xs bg-pink-500 text-white px-3 py-1 rounded-lg hover:bg-pink-600 transition-colors">
+
+              কপি
+
+            </button>
+
+          </div>
+
+          <p class="text-xs text-pink-600 mt-2">⚠️ পেমেন্টের পর ট্রানজেকশন আইডি নিচে দিন</p>
+
+        </div>
+
+
+
+        <!-- Nagad Info Box -->
+
+        <div id="nagadInfoBox" class="payment-info-box bg-orange-50 border border-orange-200 rounded-xl p-4 mb-3">
+
+          <div class="flex items-center gap-2 mb-2">
+
+            <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center text-white text-xs font-bold">N</div>
+
+            <h5 class="font-bold text-orange-800">নগদ পেমেন্ট</h5>
+
+          </div>
+
+          <p class="text-sm text-orange-700 mb-2">পেমেন্ট করুন এই নম্বরে (Send Money):</p>
+
+          <div class="bg-white border border-orange-300 rounded-lg p-3 flex items-center justify-between">
+
+            <span class="text-lg font-bold text-orange-600" id="nagadNumber">01616994700</span>
+
+            <button onclick="copyNumber('nagadNumber')" class="text-xs bg-orange-500 text-white px-3 py-1 rounded-lg hover:bg-orange-600 transition-colors">
+
+              কপি
+
+            </button>
+
+          </div>
+
+          <p class="text-xs text-orange-600 mt-2">⚠️ পেমেন্টের পর ট্রানজেকশন আইডি নিচে দিন</p>
+
+        </div>
+
+
+
+        <!-- Transaction ID field (shown for bKash/Nagad) -->
+
+        <div id="transactionIdField" class="hidden">
+
+          <label class="text-xs font-semibold text-gray-600 block mb-1">ট্রানজেকশন আইডি *</label>
+
+          <input type="text" id="transactionId" placeholder="যেমন: 8N7K6ABCDE"
+
+            class="form-field w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none">
+
+          <p class="text-xs text-gray-400 mt-1">পেমেন্ট সম্পন্ন হওয়ার পর Transaction ID টি এখানে লিখুন</p>
+
+        </div>
+
+
+
+        <input type="hidden" id="selectedPayment" value="">
+
+      </div>
+
+
+
+      <!-- Error/Success Messages -->
+
+      <div id="orderError" class="hidden bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 mb-4 text-sm">
+
+        <i class="fas fa-exclamation-circle mr-2"></i><span id="errorText"></span>
+
+      </div>
+
+      <div id="orderSuccess" class="hidden bg-green-50 border border-green-200 text-green-700 rounded-xl p-4 mb-4 text-sm">
+
+        <i class="fas fa-check-circle mr-2"></i>
+
+        <span>🎉 আপনার অর্ডার সফলভাবে গ্রহণ করা হয়েছে! আমরা শীঘ্রই যোগাযোগ করব।</span>
+
+      </div>
+
+
+
+      <!-- Submit Button -->
+
+      <button id="submitOrderBtn" onclick="submitOrder()"
+
+        class="w-full bg-primary hover:bg-primary-dark text-white py-4 rounded-xl font-bold text-lg transition-all flex items-center justify-center gap-2 shadow-md">
+
+        <i class="fas fa-paper-plane"></i>
+
+        <span id="submitBtnText">অর্ডার কনফার্ম করুন</span>
+
+      </button>
+
+      <p class="text-center text-xs text-gray-400 mt-3">
+
+        <i class="fas fa-lock text-green-500 mr-1"></i>
+
+        আপনার তথ্য সম্পূর্ণ নিরাপদ ও সুরক্ষিত
+
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- ===== SCRIPTS ===== -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+<script>
+
+// ==========================================
+
+// CONFIG
+
+// ==========================================
+
+const CONFIG = {
+
+  whatsapp: '+966505897743',
+
+  telegram: {
+
+    botToken: '8688233036:AAG5Q9oYG3wltCSAZFPnGEzjfs9jtircta0',
+
+    chatId: '7679302308'
+
+  },
+
+  bkash: '01847236566',   // ← আপনার বিকাশ নম্বর এখানে দিন
+
+  nagad: '01616994700',   // ← আপনার নগদ নম্বর এখানে দিন
+
+  googleFormUrl: '',       // ← Google Form URL এখানে দিন (ঐচ্ছিক)
+
+};
+
+
+
+// Set payment numbers
+
+document.getElementById('bkashNumber').textContent = CONFIG.bkash;
+
+document.getElementById('nagadNumber').textContent = CONFIG.nagad;
+
+
+
+// ==========================================
+
+// LOADER
+
+// ==========================================
+
+window.addEventListener('load', () => {
+
+  setTimeout(() => {
+
+    const loader = document.getElementById('loader');
+
+    loader.style.opacity = '0';
+
+    setTimeout(() => loader.style.display = 'none', 500);
+
+  }, 800);
+
+});
+
+
+
+// ==========================================
+
+// AOS INIT
+
+// ==========================================
+
+AOS.init({ duration: 700, once: true, offset: 60 });
+
+
+
+// ==========================================
+
+// MOBILE MENU
+
+// ==========================================
+
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+
+  document.getElementById('mobileMenu').classList.toggle('hidden');
+
+});
+
+function closeMobileMenu() {
+
+  document.getElementById('mobileMenu').classList.add('hidden');
+
+}
+
+
+
+// ==========================================
+
+// COUNTDOWN TIMER
+
+// ==========================================
+
+function startCountdown() {
+
+  const end = new Date();
+
+  end.setDate(end.getDate() + 3);
+
+  end.setHours(23, 59, 59, 0);
+
+
+
+  function update() {
+
+    const now = new Date();
+
+    const diff = end - now;
+
+    if (diff <= 0) return;
+
+    const d = Math.floor(diff / 86400000);
+
+    const h = Math.floor((diff % 86400000) / 3600000);
+
+    const m = Math.floor((diff % 3600000) / 60000);
+
+    const s = Math.floor((diff % 60000) / 1000);
+
+    document.getElementById('days').textContent = String(d).padStart(2,'0');
+
+    document.getElementById('hours').textContent = String(h).padStart(2,'0');
+
+    document.getElementById('minutes').textContent = String(m).padStart(2,'0');
+
+    document.getElementById('seconds').textContent = String(s).padStart(2,'0');
+
+  }
+
+  update();
+
+  setInterval(update, 1000);
+
+}
+
+startCountdown();
+
+
+
+// ==========================================
+
+// SLIDER
+
+// ==========================================
+
+let currentSlide = 0;
+
+const totalSlides = document.querySelectorAll('.slide').length;
+
+const dotsContainer = document.getElementById('sliderDots');
+
+
+
+// Create dots
+
+for (let i = 0; i < totalSlides; i++) {
+
+  const dot = document.createElement('button');
+
+  dot.className = `w-2.5 h-2.5 rounded-full transition-all ${i===0?'bg-white w-6':'bg-white bg-opacity-50'}`;
+
+  dot.onclick = () => goToSlide(i);
+
+  dotsContainer.appendChild(dot);
+
+}
+
+
+
+function goToSlide(n) {
+
+  currentSlide = (n + totalSlides) % totalSlides;
+
+  document.getElementById('sliderTrack').style.transform = `translateX(-${currentSlide * 100}%)`;
+
+  document.querySelectorAll('#sliderDots button').forEach((d, i) => {
+
+    d.className = `h-2.5 rounded-full transition-all ${i===currentSlide?'bg-white w-6':'bg-white bg-opacity-50 w-2.5'}`;
+
+  });
+
+}
+
+function changeSlide(dir) { goToSlide(currentSlide + dir); }
+
+setInterval(() => changeSlide(1), 4000);
+
+
+
+// ==========================================
+
+// SCROLL BEHAVIORS
+
+// ==========================================
+
+window.addEventListener('scroll', () => {
+
+  const scrollTop = window.scrollY;
+
+  // Scroll to top btn
+
+  const btn = document.getElementById('scrollTop');
+
+  if (scrollTop > 400) {
+
+    btn.style.opacity = '1'; btn.style.pointerEvents = 'auto';
+
+  } else {
+
+    btn.style.opacity = '0'; btn.style.pointerEvents = 'none';
+
+  }
+
+  // Sticky CTA on mobile
+
+  const cta = document.getElementById('stickyCTA');
+
+  if (scrollTop > 600) cta.classList.add('show');
+
+  else cta.classList.remove('show');
+
+});
+
+
+
+function scrollToTop() {
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+}
+
+
+
+// ==========================================
+
+// FAQ
+
+// ==========================================
+
+function toggleFaq(btn) {
+
+  const answer = btn.nextElementSibling;
+
+  const icon = btn.querySelector('i');
+
+  const isOpen = !answer.classList.contains('hidden');
+
+  // Close all
+
+  document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+
+  document.querySelectorAll('.faq-btn i').forEach(i => i.style.transform = 'rotate(0deg)');
+
+  // Open this one
+
+  if (!isOpen) {
+
+    answer.classList.remove('hidden');
+
+    icon.style.transform = 'rotate(180deg)';
+
+  }
+
+}
+
+
+
+// ==========================================
+
+// IMAGE ZOOM
+
+// ==========================================
+
+function openImageZoom(src) {
+
+  document.getElementById('zoomImg').src = src;
+
+  const m = document.getElementById('imageZoomModal');
+
+  m.classList.remove('hidden');
+
+  m.classList.add('flex');
+
+}
+
+function closeImageZoom() {
+
+  const m = document.getElementById('imageZoomModal');
+
+  m.classList.add('hidden');
+
+  m.classList.remove('flex');
+
+}
+
+
+
+// ==========================================
+
+// EXIT INTENT
+
+// ==========================================
+
+let exitShown = false;
+
+document.addEventListener('mouseleave', (e) => {
+
+  if (e.clientY < 0 && !exitShown) {
+
+    exitShown = true;
+
+    setTimeout(() => {
+
+      document.getElementById('exitPopup').classList.add('show');
+
+    }, 500);
+
+  }
+
+});
+
+function closeExitPopup() {
+
+  document.getElementById('exitPopup').classList.remove('show');
+
+}
+
+
+
+// ==========================================
+
+// ORDER MODAL
+
+// ==========================================
+
+function openOrderModal(productName) {
+
+  document.getElementById('orderProduct').value = productName || '';
+
+  document.getElementById('orderModal').classList.add('active');
+
+  document.body.style.overflow = 'hidden';
+
+  // Reset form
+
+  document.getElementById('orderError').classList.add('hidden');
+
+  document.getElementById('orderSuccess').classList.add('hidden');
+
+  document.getElementById('submitBtnText').textContent = 'অর্ডার কনফার্ম করুন';
+
+  document.getElementById('submitOrderBtn').disabled = false;
+
+}
+
+function closeOrderModal() {
+
+  document.getElementById('orderModal').classList.remove('active');
+
+  document.body.style.overflow = '';
+
+}
+
+document.getElementById('orderModal').addEventListener('click', (e) => {
+
+  if (e.target === document.getElementById('orderModal')) closeOrderModal();
+
+});
+
+
+
+// ==========================================
+
+// PAYMENT METHOD SELECTION
+
+// ==========================================
+
+function selectPayment(method, label) {
+
+  // Reset all payment options
+
+  document.querySelectorAll('.payment-opt').forEach(el => {
+
+    el.classList.remove('border-primary','border-pink-500','border-orange-500','bg-red-50','bg-pink-50','bg-orange-50');
+
+    el.classList.add('border-gray-200');
+
+  });
+
+  // Highlight selected
+
+  const opt = label.querySelector('.payment-opt');
+
+  if (method === 'বিকাশ') {
+
+    opt.classList.add('border-pink-500','bg-pink-50');
+
+  } else if (method === 'নগদ') {
+
+    opt.classList.add('border-orange-500','bg-orange-50');
+
+  } else {
+
+    opt.classList.add('border-primary','bg-red-50');
+
+  }
+
+  document.getElementById('selectedPayment').value = method;
+
+  // Show/hide payment info boxes
+
+  document.getElementById('bkashInfoBox').classList.toggle('active', method === 'বিকাশ');
+
+  document.getElementById('nagadInfoBox').classList.toggle('active', method === 'নগদ');
+
+  document.getElementById('transactionIdField').classList.toggle('hidden', method === 'ক্যাশ অন ডেলিভারি');
+
+  // Required on txn ID
+
+  document.getElementById('transactionId').required = (method !== 'ক্যাশ অন ডেলিভারি');
+
+}
+
+
+
+// ==========================================
+
+// COPY NUMBER
+
+// ==========================================
+
+function copyNumber(elemId) {
+
+  const num = document.getElementById(elemId).textContent;
+
+  navigator.clipboard.writeText(num).then(() => {
+
+    alert('নম্বর কপি হয়েছে: ' + num);
+
+  }).catch(() => {
+
+    const el = document.createElement('textarea');
+
+    el.value = num;
+
+    document.body.appendChild(el);
+
+    el.select();
+
+    document.execCommand('copy');
+
+    document.body.removeChild(el);
+
+    alert('নম্বর কপি হয়েছে: ' + num);
+
+  });
+
+}
+
+
+
+// ==========================================
+
+// VALIDATION
+
+// ==========================================
+
+function validatePhone(phone) {
+
+  return /^01[3-9]\d{8}$/.test(phone);
+
+}
+
+function showError(msg) {
+
+  document.getElementById('errorText').textContent = msg;
+
+  document.getElementById('orderError').classList.remove('hidden');
+
+  document.getElementById('orderSuccess').classList.add('hidden');
+
+}
+
+function showSuccess() {
+
+  document.getElementById('orderError').classList.add('hidden');
+
+  document.getElementById('orderSuccess').classList.remove('hidden');
+
+}
+
+
+
+// ==========================================
+
+// TELEGRAM NOTIFICATION
+
+// ==========================================
+
+async function sendTelegramNotification(orderData) {
+
+  const now = new Date();
+
+  const timeStr = now.toLocaleString('bn-BD', { timeZone: 'Asia/Dhaka' });
+
+  const txnInfo = orderData.payment !== 'ক্যাশ অন ডেলিভারি' && orderData.transactionId
+
+    ? `\nট্রানজেকশন আইডি: ${orderData.transactionId}` : '';
+
+  const message = `🛒 *নতুন অর্ডার!*\n\n*প্রোডাক্ট তথ্য:*\nপ্রোডাক্ট: ${orderData.product}\nকোয়ালিটি: ${orderData.quality}\nকালার: ${orderData.color}\nসাইজ: ${orderData.size}\n\n*কাস্টমার তথ্য:*\nনাম: ${orderData.name}\nফোন: ${orderData.phone}\nঠিকানা: ${orderData.address}\n\n*পেমেন্ট:*\nপদ্ধতি: ${orderData.payment}${txnInfo}\n\n*সময়:*\n${timeStr}`;
+
+  try {
+
+    await fetch(`https://api.telegram.org/bot${CONFIG.telegram.botToken}/sendMessage`, {
+
+      method: 'POST',
+
+      headers: { 'Content-Type': 'application/json' },
+
+      body: JSON.stringify({
+
+        chat_id: CONFIG.telegram.chatId,
+
+        text: message,
+
+        parse_mode: 'Markdown'
+
+      })
+
+    });
+
+  } catch(e) { console.log('Telegram notification failed (non-critical):', e); }
+
+}
+
+
+
+// ==========================================
+
+// GOOGLE FORM SUBMISSION (optional)
+
+// ==========================================
+
+async function sendToGoogleForm(orderData) {
+
+  if (!CONFIG.googleFormUrl) return;
+
+  try {
+
+    const formData = new FormData();
+
+    // Add your Google Form entry IDs here
+
+    // formData.append('entry.XXXXXXXXXX', orderData.product);
+
+    await fetch(CONFIG.googleFormUrl, { method: 'POST', body: formData, mode: 'no-cors' });
+
+  } catch(e) { console.log('Google Form submission (non-critical):', e); }
+
+}
+
+
+
+// ==========================================
+
+// SUBMIT ORDER
+
+// ==========================================
+
+async function submitOrder() {
+
+  const product = document.getElementById('orderProduct').value.trim();
+
+  const quality = document.getElementById('orderQuality').value;
+
+  const color = document.getElementById('orderColor').value;
+
+  const size = document.getElementById('orderSize').value;
+
+  const name = document.getElementById('customerName').value.trim();
+
+  const phone = document.getElementById('customerPhone').value.trim();
+
+  const address = document.getElementById('customerAddress').value.trim();
+
+  const payment = document.getElementById('selectedPayment').value;
+
+  const transactionId = document.getElementById('transactionId').value.trim();
+
+
+
+  // Validation
+
+  if (!product) return showError('প্রোডাক্ট নাম দেওয়া হয়নি।');
+
+  if (!quality) return showError('কোয়ালিটি বেছে নিন।');
+
+  if (!color) return showError('কালার বেছে নিন।');
+
+  if (!size) return showError('সাইজ বেছে নিন।');
+
+  if (!name) return showError('আপনার নাম দিন।');
+
+  if (!phone) return showError('ফোন নম্বর দিন।');
+
+  if (!validatePhone(phone)) return showError('সঠিক বাংলাদেশী ফোন নম্বর দিন (01XXXXXXXXX)।');
+
+  if (!address) return showError('সম্পূর্ণ ঠিকানা দিন।');
+
+  if (!payment) return showError('পেমেন্ট পদ্ধতি বেছে নিন।');
+
+  if (payment !== 'ক্যাশ অন ডেলিভারি' && !transactionId) return showError('ট্রানজেকশন আইডি দিন।');
+
+
+
+  const btn = document.getElementById('submitOrderBtn');
+
+  const btnText = document.getElementById('submitBtnText');
+
+  btn.disabled = true;
+
+  btnText.textContent = 'অর্ডার পাঠানো হচ্ছে...';
+
+  document.getElementById('orderError').classList.add('hidden');
+
+
+
+  const orderData = { product, quality, color, size, name, phone, address, payment, transactionId };
+
+
+
+  try {
+
+    await Promise.all([
+
+      sendTelegramNotification(orderData),
+
+      sendToGoogleForm(orderData)
+
+    ]);
+
+    showSuccess();
+
+    btnText.textContent = '✅ অর্ডার সম্পন্ন!';
+
+    btn.classList.remove('bg-primary');
+
+    btn.classList.add('bg-green-500');
+
+    // Auto close after 4s
+
+    setTimeout(() => {
+
+      closeOrderModal();
+
+      btn.disabled = false;
+
+      btnText.textContent = 'অর্ডার কনফার্ম করুন';
+
+      btn.classList.add('bg-primary');
+
+      btn.classList.remove('bg-green-500');
+
+      // Reset form
+
+      document.getElementById('customerName').value = '';
+
+      document.getElementById('customerPhone').value = '';
+
+      document.getElementById('customerAddress').value = '';
+
+      document.getElementById('transactionId').value = '';
+
+      document.getElementById('selectedPayment').value = '';
+
+      document.getElementById('orderQuality').value = '';
+
+      document.getElementById('orderColor').value = '';
+
+      document.getElementById('orderSize').value = '';
+
+    }, 4000);
+
+  } catch(e) {
+
+    btn.disabled = false;
+
+    btnText.textContent = 'অর্ডার কনফার্ম করুন';
+
+    showError('কিছু সমস্যা হয়েছে। WhatsApp-এ যোগাযোগ করুন: ' + CONFIG.whatsapp);
+
+  }
+
+}
+
+
+
+// Smooth scrolling
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+
+  a.addEventListener('click', (e) => {
+
+    e.preventDefault();
+
+    const target = document.querySelector(a.getAttribute('href'));
+
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+
+  });
+
+});
+
+</script>
+
+</body>
+
+</html>
+
+
+
+
+
+এই কোডটা একটু ঠিক করে দাও এখানে গুগলের সার্চ দিতে সরাসরি আসে না desktop sid চালু থাকতে পুরা ওয়েবসাইট শো হয় আর এটা চালনা থাকলে শুধু ছবিগুলো শো হয় কোড গুলো ঠিক করে এমন করে দাও যেহেতু মোবাইল দিয়ে চার্চ দিলে শো হয় সবকিছু
